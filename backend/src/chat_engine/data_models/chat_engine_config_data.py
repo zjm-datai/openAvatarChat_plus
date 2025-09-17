@@ -1,0 +1,25 @@
+
+from typing import Dict, List, Optional, Union
+from pydantic import BaseModel, Field
+
+from chat_engine.data_models.chat_data_type import ChatDataType
+from chat_engine.common.engine_channel_type import EngineChannelType
+
+class ChatEngineOutputSource(BaseModel):
+    handler: Optional[Union[str, List[str]]]
+    type: ChatDataType
+
+class ChatEngineConfigModel(BaseModel):
+
+    model_root: str = ""
+    concurrent_limit: int = Field(
+        default=1
+    )
+    handler_search_path: List[str] = Field(
+        default_factory=list
+    )
+    handler_configs: Optional[Dict[str, Dict]] = None
+    outputs: Dict[EngineChannelType, ChatEngineOutputSource] = Field(
+        default_factory=dict
+    )
+    turn_config: Optional[Dict] = Field(default=None)
