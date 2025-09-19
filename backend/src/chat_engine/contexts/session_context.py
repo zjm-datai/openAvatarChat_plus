@@ -1,0 +1,6 @@
+
+
+
+
+class SessionContext(object):
+    pass

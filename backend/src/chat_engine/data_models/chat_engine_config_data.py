@@ -5,6 +5,11 @@ from pydantic import BaseModel, Field
 from chat_engine.data_models.chat_data_type import ChatDataType
 from chat_engine.common.engine_channel_type import EngineChannelType
 
+class HandlerBaseConfigModel(BaseModel):
+    enabled: bool = Field(default=True)
+    module: Optional[str] = Field(default=None)
+    concurrent_limit: int = Field(default=1)
+
 class ChatEngineOutputSource(BaseModel):
     handler: Optional[Union[str, List[str]]]
     type: ChatDataType
